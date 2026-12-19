@@ -23,6 +23,12 @@ button, input { font-family: inherit; }
 .btn-block { display: block; width: 100%; }
 .btn-xs { padding: 1px 5px; }
 .jw-icon { margin-right: 6px; }
+/* the newer page has this icon in a font; here it is a small drawing in the button's own colour */
+.glyphicon-refresh {
+  --jw-arrows: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20.5 13a8.5 8.5 0 0 1-15 4.5M3.5 11a8.5 8.5 0 0 1 15-4.5' fill='none' stroke='%23000' stroke-width='3.6'/%3E%3Cpath d='M22 1.5v8.5h-8.5zM2 22.5v-8.5h8.5z'/%3E%3C/svg%3E");
+  position: relative; top: 1px; display: inline-block; width: 1em; height: 1em; background: currentColor;
+  -webkit-mask: var(--jw-arrows) center / contain no-repeat; mask: var(--jw-arrows) center / contain no-repeat;
+}
 .jw-message { margin-bottom: 8px; }
 @media (min-width: 768px) {
   .container { width: 750px; }
