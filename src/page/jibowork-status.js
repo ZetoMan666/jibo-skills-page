@@ -59,8 +59,8 @@
     '<div class="jw-status-head"><span class="jw-status-title">Robot Status</span>' +
     '<span class="jw-live" id="jw-live">Connecting…</span>' +
     '<span class="jw-botname" id="jw-botname"></span>' +   // the robot's name
-    '<button type="button" class="btn btn-default btn-xs jw-refresh" id="jw-refresh">Refresh</button>' +
-    '<button type="button" class="btn btn-default btn-xs jw-toggle" id="jw-toggle">Hide</button></div>' +
+    '<button type="button" class="btn btn-default btn-xs jw-toggle" id="jw-toggle">Hide</button>' +
+    '<button type="button" class="btn btn-default btn-xs jw-refresh" id="jw-refresh">Refresh</button></div>' +
     '<div id="jw-alerts"></div>' +
     '<div class="row" id="jw-cards">' +
     '<div class="col-sm-4"><div class="jw-card"><div class="jw-card-h">System</div><div class="jw-card-b" id="jw-sys"></div></div></div>' +
@@ -80,7 +80,7 @@
     x.send();
   })();
 
-  // Refresh sits next to Hide. It presses the page's own Refresh button, which the theme then hides (jw-refresh-top).
+  // Refresh sits to the right of Hide. It presses the page's own Refresh button, which the theme then hides (jw-refresh-top).
   function refreshSkills() {
     var b = document.querySelectorAll('#grid button');
     for (var i = 0; i < b.length; i++) if (/\bRefresh\b/.test(b[i].textContent)) return b[i].click();

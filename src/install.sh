@@ -4,7 +4,7 @@
 #   sh install.sh apply    back up the page, then install the new look
 #   sh install.sh undo     put the original page back
 # Touches only the page's own folder, plus one backup folder in /var/jibo. No skill, service or setting is changed.
-VERSION=1.1
+VERSION=1.1.1
 MODE=${1:-check}
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$JIBO_TEST_ROOT                       # empty on a robot; only used to test on copies
