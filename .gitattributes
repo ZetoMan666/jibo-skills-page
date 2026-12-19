@@ -1,0 +1,5 @@
+*.sh text eol=lf
+src/** text eol=lf
+*.bat text eol=crlf
+*.tar.gz binary
+*.png binary

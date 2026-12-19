@@ -1,0 +1,218 @@
+/* JiboWork theme for the robot's Skills page (SSM :8779): dark space background with a star field
+   (jibowork-theme.js), glowing cyan headings, glass panels and cyan/blue buttons. Only overrides the Bootstrap 3
+   classes the page already uses; the robot's own index.js is not touched. */
+:root {
+  --jw-cyan: #00f0ff;
+  --jw-cyan-dim: #0a6e7d;
+  --jw-blue: #0050ff;
+  --jw-bg: #030810;
+  --jw-panel: rgba(4, 18, 32, 0.75);
+  --jw-text: #c0e8ff;
+  --jw-muted: #5a8fa8;
+  --jw-danger: #ff3c5f;
+  --jw-warn: #ffb800;
+  --jw-success: #00e676;
+}
+
+html, body { min-height: 100%; }
+body {
+  background: var(--jw-bg);
+  color: var(--jw-text);
+  font-family: 'Segoe UI', Consolas, monospace;
+  padding-bottom: 30px;
+}
+#jw-stars { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+#grid { position: relative; z-index: 1; }
+
+/* ── Heading ── */
+h1 {
+  color: var(--jw-cyan);
+  font-weight: 800;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  font-size: 28px;
+  text-shadow: 0 0 20px var(--jw-cyan);
+}
+h1 .version { color: var(--jw-muted); text-shadow: none; letter-spacing: 1px; font-size: 50%; }
+
+/* ── Skill list: glass panels ── */
+.list-group { box-shadow: none; }
+.list-group-item,
+.list-group-item:first-child,
+.list-group-item:last-child {
+  background: var(--jw-panel);
+  border: 1px solid var(--jw-cyan-dim);
+  border-radius: 6px;
+  margin-bottom: 8px;
+  color: var(--jw-text);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.list-group-item:hover { border-color: var(--jw-cyan); box-shadow: 0 0 14px rgba(0, 240, 255, 0.15); }
+.list-group-item h4 { color: #e6f7ff; font-weight: 600; letter-spacing: 0.5px; margin: 6px 0; }
+.list-group-item h4 small { color: var(--jw-muted); }
+/* a running skill gets a green edge */
+.list-group-item:has(.running) { border-left: 3px solid var(--jw-success); }
+
+/* ── Buttons ── */
+.btn, .btn-default, .btn-primary, .btn-success, .btn-danger {
+  background-image: none;
+  text-shadow: none;
+  box-shadow: none;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+  filter: none;
+}
+.btn-default {
+  background: rgba(0, 100, 120, 0.15);
+  border: 1px solid var(--jw-cyan-dim);
+  color: var(--jw-cyan);
+}
+.btn-default:hover, .btn-default:focus, .btn-default:active, .btn-default.active {
+  background: rgba(0, 240, 255, 0.12);
+  border-color: var(--jw-cyan);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+}
+.btn-success, .btn-primary {
+  background: linear-gradient(135deg, var(--jw-cyan-dim), var(--jw-blue));
+  border: 1px solid var(--jw-cyan);
+  color: #fff;
+}
+.btn-success:hover, .btn-success:focus, .btn-success:active,
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+  background: linear-gradient(135deg, var(--jw-cyan), var(--jw-blue));
+  border-color: var(--jw-cyan);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.35);
+}
+.btn-danger {
+  background: rgba(255, 60, 95, 0.15);
+  border: 1px solid var(--jw-danger);
+  color: var(--jw-danger);
+}
+.btn-danger:hover, .btn-danger:focus, .btn-danger:active {
+  background: rgba(255, 60, 95, 0.28);
+  border-color: var(--jw-danger);
+  color: #fff;
+  box-shadow: 0 0 14px rgba(255, 60, 95, 0.4);
+}
+.btn:focus, .btn:active:focus { outline: none; }
+
+/* ── Dialogs and forms ── */
+.modal-backdrop.in { opacity: 0.7; background: #000; }
+.modal-content {
+  background: rgba(4, 18, 32, 0.96);
+  border: 1px solid var(--jw-cyan-dim);
+  border-radius: 6px;
+  color: var(--jw-text);
+  box-shadow: 0 0 30px rgba(0, 240, 255, 0.15);
+}
+.modal-header { border-bottom: 1px solid var(--jw-cyan-dim); background: rgba(0, 100, 120, 0.12); }
+.modal-footer { border-top: 1px solid var(--jw-cyan-dim); }
+.modal-title {
+  color: var(--jw-cyan);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+}
+.close, .close:hover, .close:focus { color: var(--jw-cyan); opacity: 0.8; text-shadow: none; }
+.modal-body label, .modal-body h4, .modal-body strong { color: #e6f7ff; }
+.help-block { color: var(--jw-muted); }
+.form-control {
+  background: rgba(0, 100, 120, 0.15);
+  border: 1px solid var(--jw-cyan-dim);
+  border-radius: 4px;
+  color: var(--jw-cyan);
+  box-shadow: none;
+}
+.form-control:focus { border-color: var(--jw-cyan); box-shadow: 0 0 10px rgba(0, 240, 255, 0.25); }
+.form-control::placeholder { color: var(--jw-muted); }
+input[type=radio] { accent-color: var(--jw-cyan); }
+.well {
+  background: rgba(0, 100, 120, 0.08);
+  border: 1px solid var(--jw-cyan-dim);
+  box-shadow: none;
+  background-image: none;
+}
+.well pre, pre { color: var(--jw-text); background: transparent; border: none; font-family: Consolas, monospace; }
+.alert { background-image: none; text-shadow: none; box-shadow: none; border-radius: 4px; }
+.alert-success { background: rgba(0, 230, 118, 0.12); border-color: var(--jw-success); color: var(--jw-success); }
+.alert-danger  { background: rgba(255, 60, 95, 0.12); border-color: var(--jw-danger);  color: #ff8aa0; }
+.alert-warning { background: rgba(255, 184, 0, 0.12); border-color: var(--jw-warn);    color: var(--jw-warn); }
+.alert-info    { background: rgba(0, 240, 255, 0.08); border-color: var(--jw-cyan-dim); color: var(--jw-text); }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--jw-cyan-dim); border-radius: 4px; }
+
+/* ── Robot Status panel (jibowork-status.js) ── */
+.jw-status { position: relative; z-index: 1; margin-top: 18px; }
+.jw-status-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.jw-status-title {
+  color: var(--jw-cyan); font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+}
+.jw-live { font-size: 13px; font-weight: 600; padding: 5px 14px; min-width: 104px; text-align: center; display: inline-block; border: 1px solid var(--jw-cyan-dim); border-radius: 4px; color: var(--jw-muted); }
+.jw-botname { font-size: 15px; font-weight: 600; color: var(--jw-text, #e2e8f0); letter-spacing: .3px; white-space: nowrap; }
+.jw-live.ok { border-color: var(--jw-success); color: var(--jw-success); }
+.jw-live.warn { border-color: var(--jw-warn); color: var(--jw-warn); }
+.jw-live.bad { border-color: var(--jw-danger); color: var(--jw-danger); }
+.jw-toggle { margin-left: auto; }
+.jw-card {
+  background: var(--jw-panel); border: 1px solid var(--jw-cyan-dim); border-radius: 6px; margin-bottom: 12px;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); overflow: hidden;
+}
+.jw-card-h {
+  padding: 7px 12px; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--jw-cyan); border-bottom: 1px solid var(--jw-cyan-dim); background: rgba(0, 100, 120, 0.12);
+}
+.jw-card-b { padding: 8px 12px 10px; font-size: 12px; }
+.jw-row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid rgba(0, 240, 255, 0.07); }
+.jw-l { color: var(--jw-muted); }
+.jw-v { color: var(--jw-text); font-family: Consolas, monospace; }
+.jw-bar { height: 4px; background: rgba(0, 240, 255, 0.08); border-radius: 2px; margin: 3px 0 4px; overflow: hidden; }
+.jw-fill { height: 100%; background: linear-gradient(90deg, var(--jw-cyan-dim), var(--jw-cyan)); border-radius: 2px; transition: width 0.4s; }
+.jw-v.warn, .jw-motors td.warn { color: var(--jw-warn); }
+.jw-v.bad, .jw-motors td.bad { color: var(--jw-danger); }
+.jw-fill.warn { background: var(--jw-warn); }
+.jw-fill.bad { background: var(--jw-danger); }
+.jw-motors { width: 100%; margin-bottom: 4px; font-family: Consolas, monospace; }
+.jw-motors th { color: var(--jw-muted); font-weight: 400; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; padding: 2px 4px; text-align: right; }
+.jw-motors td { padding: 4px; text-align: right; border-bottom: 1px solid rgba(0, 240, 255, 0.07); color: var(--jw-text); }
+.jw-motors td.jw-ax { text-align: left; color: #e6f7ff; text-transform: capitalize; font-family: 'Segoe UI', sans-serif; }
+.jw-alert {
+  margin-bottom: 8px; padding: 6px 10px; font-size: 12px; border-left: 3px solid var(--jw-danger);
+  background: rgba(255, 60, 95, 0.1); color: #ff8aa0; border-radius: 0 4px 4px 0;
+}
+
+/* Running skill: a solid red STOP button, as wide as Launch (the stock one is an unlabeled stop icon). */
+.btn-group.running { display: flex; width: 100%; }
+.btn-group.running .btn-danger { flex: 1; }
+.btn-group.running .btn-danger,
+.btn-group.running .btn-danger:focus {
+  background: linear-gradient(135deg, #a3132f, var(--jw-danger));
+  border: 1px solid var(--jw-danger);
+  color: #fff;
+}
+.btn-group.running .btn-danger:hover,
+.btn-group.running .btn-danger:active {
+  background: linear-gradient(135deg, #c2183a, #ff5a78);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 60, 95, 0.45);
+}
+.btn-group.running .btn-danger::after { content: "Stop"; }
+/* The stock cog next to Stop (opened the robot's 2017 DevTools page, blank today) is replaced by the debug log
+   panel (jibowork-console.js), which also has "Use DevTools". */
+.btn-group.running .btn-default { display: none; }
+.btn-group.running .btn-danger { border-radius: 4px; }
+/* While a skill runs, the list shows only that skill; the debug log (jibowork-console.js) uses the space. */
+body.jw-running #grid .list-group-item:not(:has(.running)) { display: none; }
