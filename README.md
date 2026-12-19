@@ -17,7 +17,7 @@ A new look and a few useful tools for the Skills page that Jibo serves at `http:
 
 - A Jibo with **root SSH access**, and its root password. This patch does not unlock a robot.
 - The Skills page already opening at `http://<robot ip>:8779`, with the computer and Jibo on the same network.
-- The **2019 firmware** page (the page shows v16.0.0). The patch checks this and changes nothing if your page is different.
+- **No exact version is needed.** The patch looks at how your Skills page is built, not at its version number. Run `check` to find out: it changes nothing. Some robots with older (2018) software have a page the new look does not fit yet; the patch leaves those as they are.
 - Windows 10 or 11, macOS or Linux, and an up-to-date browser.
 
 ## Install
@@ -64,7 +64,7 @@ On Windows, double-click `Jibo_Skills_Page.bat` and type `undo`. The backup stay
 | `Connection refused` or `timed out` | Check the IP address, that Jibo is on, and that SSH access is enabled. |
 | `Permission denied` | The root password is wrong. |
 | `REMOTE HOST IDENTIFICATION HAS CHANGED` | Normal if another robot or device had this address before. If you are sure it is your Jibo, run `ssh-keygen -R <robot ip>` and try again. |
-| `older 2018 Skills page` | The robot has older firmware. Nothing was changed. |
+| `older 2018 Skills page` | This robot has the older kind of page, which is not supported yet. Nothing was changed. |
 | `not one this patch knows` | The page was already changed by something else. Nothing was changed. |
 | The page looks half old, half new | Reload with Ctrl+F5 (Cmd+Shift+R on a Mac). |
 | Robot Status says `No data` | The browser cannot reach Jibo's body service on port 8282. The rest of the page still works. |
