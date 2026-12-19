@@ -7,7 +7,7 @@ A new look and a few useful tools for the Skills page that Jibo serves at `http:
 ## What you get
 
 - **New look:** dark star field, glowing headings and clearer Launch and Stop buttons.
-- **Robot Status:** live temperatures, fan, battery, motors and faults. It only reads; it never sends Jibo a command.
+- **Robot Status:** your robot's name, with live temperatures, fan, battery, motors and faults. It only reads; it never sends Jibo a command.
 - **A list that keeps itself current:** it refreshes every 3 seconds, so a skill that has stopped no longer looks like it is running.
 - **Debug Log:** while a skill runs, its console messages and errors show on the page, with a line to run JavaScript in the skill.
 
@@ -17,7 +17,7 @@ A new look and a few useful tools for the Skills page that Jibo serves at `http:
 
 - A Jibo with **root SSH access**, and its root password. This patch does not unlock a robot.
 - The Skills page already opening at `http://<robot ip>:8779`, with the computer and Jibo on the same network.
-- **No exact version is needed.** The patch looks at how your Skills page is built, not at its version number. Run `check` to find out: it changes nothing. Some robots with older (2018) software have a page the new look does not fit yet; the patch leaves those as they are.
+- **No exact version is needed.** The patch looks at how your Skills page is built, not at its version number. It is tested on robots whose Skills page shows v16.0.0 and v12.0.4. Run `check` to see whether yours fits: it changes nothing.
 - Windows 10 or 11, macOS or Linux, and an up-to-date browser.
 
 ## Install
@@ -47,6 +47,10 @@ A good install ends with `DONE: the new Skills page is installed.`
 - The Debug Log uses the robot's single debugger connection. Press **Hide** or **Use DevTools** on the log to free it for another tool.
 - Anyone on your network can open the Skills page, as before. Keep Jibo on a network you trust.
 
+## Update from an earlier version
+
+Download the new version and run `apply` again. Your first backup is kept, so `undo` still brings back Jibo's original page.
+
 ## Put the original page back
 
 Run the same file with `undo`:
@@ -64,8 +68,8 @@ On Windows, double-click `Jibo_Skills_Page.bat` and type `undo`. The backup stay
 | `Connection refused` or `timed out` | Check the IP address, that Jibo is on, and that SSH access is enabled. |
 | `Permission denied` | The root password is wrong. |
 | `REMOTE HOST IDENTIFICATION HAS CHANGED` | Normal if another robot or device had this address before. If you are sure it is your Jibo, run `ssh-keygen -R <robot ip>` and try again. |
-| `older 2018 Skills page` | This robot has the older kind of page, which is not supported yet. Nothing was changed. |
 | `not one this patch knows` | The page was already changed by something else. Nothing was changed. |
+| The address shows instead of Jibo's name | The browser cannot reach port 8585 on Jibo. Everything else still works. |
 | The page looks half old, half new | Reload with Ctrl+F5 (Cmd+Shift+R on a Mac). |
 | Robot Status says `No data` | The browser cannot reach Jibo's body service on port 8282. The rest of the page still works. |
 | Any other `STOPPED` message | It says what happened. If it says to run undo, run `undo`. |
@@ -77,7 +81,11 @@ In `/usr/local/bin/jibo-ssm/static/skills-service/`:
 - adds `jibowork-theme.css`, `jibowork-theme.js`, `jibowork-status.js`, `jibowork-autorefresh.js` and `jibowork-console.js`
 - adds five lines to `index.html` that load them
 
+Older robots (2018 software) have a page that loads parts from outside web sites, and some of those are gone. There, the patch also adds `jibowork-page.css` and `jibowork-page.js` and replaces `index.html` with its own small page, which needs nothing from the internet. `undo` brings the old page back there too.
+
 That folder is on a read-only partition. The installer makes it writable for the change, then read-only again.
+
+The installer makes no other changes, apart from the backup in `/var/jibo/skills-page-backup`.
 
 To change the patch, edit the files in `src/` and run `sh build.sh`.
 
